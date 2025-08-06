@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<div lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+
+<style>
+* { 
+   
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  list-style: none;
+  
+}
+
+body {
+  background-color: #b5e7bc;
+  color: #111;
+}
+
+
+
+
+
+
+/* Header */
+
+header {
+  position: fixed;
+  width: 100%;
+  height: 60px;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10%;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+  border-bottom: 1px solid #ccc;
+  animation: fadeSlideDown 0.6s ease-in-out;
+  transition: background-color 0.4s;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.logo img {
+  width: 90px;
+  transition: transform 0.3s ease;
+}
+.logo img:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #135712;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: #135712;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.navicons a {
+  color: #111;
+  margin-left: 20px;
+  font-size: 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+.navicons a:hover {
+  color: #135712;
+  transform: scale(1.2) rotate(4deg);
+}
+
+/* hero*/
+
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(to bottom right, #b5e7bc, #d8f4de);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  margin-top: 10px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-img {
+  width: 480px;
+  height: 480px;
+  object-fit: cover;
+  filter: brightness(0.88) contrast(1.05);
+  border-radius: 30px;
+  box-shadow: 20px 20px 30px rgba(25, 123, 12, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 10px 20px 40px rgba(25, 123, 12, 0.5);
+}
+
+.hero-text {
+  max-width: 500px;
+  color: #010202;
+  background: rgba(255, 255, 255, 0.15); 
+  padding: 25px 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); 
+  transition: transform 0.4s ease;
+  animation: fadeInLeft 1s ease forwards;
+  opacity: 0;
+}
+
+.hero-text:hover {
+  transform: translateY(-6px);
+}
+
+.hero-text h2 {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.hero-text p {
+  font-size: 24px;
+  line-height: 1.6;
+  background: linear-gradient(to right, #135712, #0b330b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+@keyframes fadeInLeft {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column-reverse;
+    height: auto;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .hero-text {
+    animation: none;
+    opacity: 1;
+    margin-top: 20px;
+  }
+
+  .hero-img {
+    width: 80%;
+    height: auto;
+    margin: 0;
+  }
+
+  .hero-text h2 {
+    font-size: 48px;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+  }
+}
+
+/*  50% */
+    .features-section {
+      width: 100%;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #0b330b, #135712);
+      color: white;
+      text-align: center;
+      margin: 60px 0;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.05), 0 12px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 1.2s ease-in-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .features-section::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -20%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 70%);
+      animation: moveGlow 10s linear infinite;
+    }
+
+    .discount-banner {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed #fff176;
+      padding: 20px 30px;
+      margin-bottom: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 241, 118, 0.4);
+      animation: pulse 2.5s infinite;
+    }
+
+    .discount-banner i {
+      font-size: 30px;
+      color: #fff176;
+      animation: rotateClock 3s linear infinite;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes moveGlow {
+      0% {transform: rotate(0deg);}
+      100% {transform: rotate(360deg);}
+    }
+
+    @keyframes pulse {
+      0% {box-shadow: 0 0 15px rgba(255, 241, 118, 0.4);}
+      50% {box-shadow: 0 0 25px rgba(255, 241, 118, 0.7);}
+      100% {box-shadow: 0 0 15px rgba(255, 241, 118, 0.4);}
+    }
+
+    @keyframes rotateClock {
+      0% {transform: rotate(0deg);}
+      100% {transform: rotate(360deg);}
+    }
+
+
+
+  
+ 
+/* products*/
+
+.cart-icon {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  color: #135712;
+  transition: transform 0.3s ease;
+}
+
+.cart-icon:hover {
+  transform: scale(1.2);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background-color: crimson;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-weight: bold;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 40px;
+  gap: 50px;
+}
+
+.card {
+  background: linear-gradient(to top right, #dcefd7, #f6fff5);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 8px 8px 20px rgba(25, 123, 12, 0.2);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  transform: scale(1.03) rotateY(2deg);
+  box-shadow: 0 12px 25px rgba(11, 62, 46, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  margin: 15px 0 8px;
+  font-size: 1.4rem;
+  color: #135712;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #145a1d;
+  margin-bottom: 16px;
+}
+
+.card button {
+  background-color: #135712;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.card button:hover {
+  background-color: #0b330b;
+  transform: scale(1.05);
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 320px;
+  height: 100%;
+  background-color: #f9fff8;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+  transition: right 0.4s ease;
+  padding: 25px;
+  z-index: 1000;
+  overflow-y: auto;
+  border-left: 4px solid #135712;
+}
+
+.cart-panel.active {
+  right: 0;
+}
+
+.cart-panel h3 {
+  margin-bottom: 15px;
+  color: #135712;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #135712;
+  padding-bottom: 8px;
+}
+
+.close-btn {
+  background-color: crimson;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  float: right;
+  transition: background 0.3s;
+}
+
+.close-btn:hover {
+  background-color: #a80000;
+}
+
+.cart-items {
+  list-style: none;
+  padding: 0;
+}
+
+.cart-items li {
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #222;
+}
+
+.remove-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.remove-btn:hover {
+  background-color: #910000;
+}
+
+.total {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #0b330b;
+  font-size: 1.1rem;
+}
+
+.confirm-btn {
+  margin-top: 20px;
+  background-color: #0b330b;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.confirm-btn:hover {
+  background-color: #094509;
+  transform: scale(1.03);
+}
+
+
+
+
+
+
+    
+
+    /* order form*/
+
+    #order-form {
+  background: linear-gradient(145deg, #cfe3c6, #e6f3e0);
+  padding: 30px;
+  max-width: 500px;
+  margin: 130px auto 60px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+    /*#order-form*/
+    #order-form:hover {
+  transform: translateY(-5px);
+}
+
+#order-form h2 {
+  margin-bottom: 25px;
+  color: #135712;
+  font-size: 28px;
+  text-align: center;
+  border-bottom: 2px solid #cce5cc;
+  padding-bottom: 10px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#order-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #0b330b;
+  position: relative;
+  padding-left: 25px;
+}
+
+#order-form label::before {
+  content: "🖋️";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#order-form input,
+#order-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #b4d3b2;
+  border-radius: 8px;
+  background-color: #f9fdf9;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+#order-form input:focus,
+#order-form textarea:focus {
+  border-color: #79b379;
+  box-shadow: 0 0 12px rgba(19, 87, 18, 0.25);
+  outline: none;
+}
+
+#order-form button {
+  background: linear-gradient(to right, #135712, #0b330b);
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(19, 87, 18, 0.3);
+}
+
+#order-form button:hover {
+  background: linear-gradient(to right, #0b330b, #135712);
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(19, 87, 18, 0.4);
+}
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .ro {
+  font-size: 36px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  justify-content: center;
+  text-align: center;
+  color: #094509;
+  margin-top: 10px;
+  margin-bottom: 50px;
+  position: relative;
+
+  
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+
+  
+  padding-bottom: 10px;
+}
+
+.ro::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #135712, #0b330b);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+.roo {
+  font-size: 36px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  justify-content: center;
+  text-align: center;
+  color: #094509;
+  margin-top: 10px;
+  margin-bottom: 50px;
+  position: relative;
+  margin-top: 60px;
+
+  
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+
+  
+  padding-bottom: 10px;
+}
+
+.roo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #135712, #0b330b);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+/* Down arrow */
+.down-arrow {
+  position: absolute;
+  bottom: 30px;
+  right: 50px;
+}
+.down i {
+  font-size: 24px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  padding: 10px;
+  color: #000;
+  transition: 0.3s;
+}
+.down i:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+
+
+/* media */
+
+
+@media (max-width: 991px) {
+  header {
+    padding: 20px 5%;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .navicons {
+    margin-left: auto;
+  }
+
+  .hero {
+    flex-direction: column;
+    height: auto;
+    padding-top: 100px;
+  }
+
+  .hero-img {
+    width: 90%;
+    height: auto;
+    margin: 0 auto 20px auto;
+  }
+
+  .hero-text {
+    position: static;
+    text-align: center;
+    max-width: 90%;
+    margin: 20px auto;
+  }
+
+  .hero-text h2 {
+    font-size: 36px;
+  }
+
+  .hero-text p {
+    font-size: 18px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    margin-right: 0;
+    padding: 0 10px;
+    gap: 20px;
+  }
+
+  .card {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .cart-panel {
+    width: 100%;
+  }
+
+  .ro, .roo {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  #order-form {
+    margin: 40px 15px;
+    padding: 20px;
+  }
+}
+
+
+/*contact*/
+
+.contact {
+  background-color: #f9f9f9;
+  padding: 60px 10%;
+  margin-top: 20px;
+}
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+.contact-info h4 {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #111;
+  font-size: 14px;
+}
+.contact-info p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.social-icon a {
+  margin-right: 10px;
+  font-size: 18px;
+  color: #333;
+  transition: 0.3s;
+}
+.social-icon a:hover {
+  color: #007e5f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-text h2 {
+    font-size: 32px;
+  }
+  .hero-text p {
+    font-size: 16px;
+  }
+  .shop-btn {
+    padding: 8px 16px;
+  }
+  .nav {
+    display: none;
+  }
+  #menu-icon {
+    display: block;
+  }
+}
+
+.contact{
+    background-color: #f3f4f6;
+  }
+  .contact-info{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px,auto));
+    gap: 3rem;
+  }
+  .first-info img{
+    width: 140px;
+    height: auto;
+  }
+  .contact-info h4{
+    color: #333;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .contact-info p{
+    color: #605c5c;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: capitalize;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all .42s;
+
+  }
+  .contact-info p:hover{
+    color: #1a620a;
+  }
+  .social-icon i{
+    color: #333;
+    margin-right: 10px;
+    font-size: 20px;
+    transition: all .42s;
+  }
+  .social-icon i:hover{
+    transform: scale(1.3);
+  }
+
+
+
+
+
+
+</style>
+</head>
+
+<div>
+    <!-- Header -->
+  <header>
+    <a href="jk.html" class="logo"><img src="logo.png" alt="Olexar Logo"></a>
+    <ul class="nav">
+      <li><a href="jk.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="#con1">Contact</a></li>
+      <li><a href="#Pt">collections</a></li>
+    </ul>
+    <div class="navicons">
+      
+      <a href="login.html"><i class="fa-solid fa-user"></i></a>
+    </div>
+
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+
+    <div class="bx bx-menu" id="menu-icon"></div>
+  </header>
+
+<!-- hero section-->
+ <section class="hero">
+    <img src="po1.jpg" alt="Olexar Watch" class="hero-img">
+
+    <div class="hero-text">
+      <h2> New watches available </h2>
+      <p> Great discount offers now </p>
+      
+      
+      
+    </div>
+
+    
+    
+  </section>
+
+  <!-- 50%-->
+
+   <section class="features-section">
+    <div class="discount-banner">
+      <i class="fas fa-clock"></i>
+      <span>More than <strong>50% OFF</strong> on selected models!</span>
+    </div>
+  </section>
+
+  <!--men watches-->
+  <h3 class="ro">Men's watches</h3>
+
+
+<!--products-->
+
+  <div class="products" id="Pt">
+
+      
+    <div class="card">
+      <img src="p1.jpg" alt="Watch">
+      <h2>Emerald Prestige</h2>
+      <p>Sophisticated green timepiece with a deep blue dial, designed for those who value elegance and bold style.</p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Emerald Prestige', 299)">Add to Cart</button>
+    </div>
+  
+
+    <div class="card">
+      <img src="l1.png" alt="Sunglasses">
+      <h2>Gold Aurora</h2>
+      <p> A brilliant gold-tone watch with a clean white face—perfec
+         t for formal events and luxurious tastes.
+      </p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Gold Aurora', 299)">Add to Cart</button>
+    </div>
+
+
+    <div class="card">
+      <img src="l2.png" alt="Wallet">
+      <h2>Crimson Blaze</h2>
+      <p> A bold red statement watch that blends passion with precision. 
+         For men who dare to be different.
+      </p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Crimson Blaze', 299)">Add to Cart</button>
+    </div>
+   
+
+    <div class="card">
+      <img src="l3.png" alt="Watch">
+      <h2>Royal Noir</h2>
+      <p>  Sleek black and gold watch, designed to exude power and confidence in every movemen
+      </p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Royal Noir', 299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="l4.png" alt="Wallet">
+      <h2> Ocean Steel</h2>
+      <p> Deep ocean blue wristwatch with a sleek steel body
+         — crafted for calm confidence.</p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Ocean Stee', 299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="l5.png" alt="Wallet">
+      <h2> Silver Eclipse </h2>
+      <p>A radiant silver timepiece with a clean white dial —
+         the perfect blend of clarity and shine</p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Silver Eclipse', 299)">Add to Cart</button>
+    </div> 
+
+    <div class="card">
+      <img src="l6.png" alt="Wallet">
+      <h2>Midnight Shadow</h2>
+      <p>Bold and mysterious, this full-black watch is made 
+        for those who embrace elegance in the dark</p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Midnight Shadow', 299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="l7.png" alt="Wallet">
+      <h2>Verde Luxe</h2>
+      <p>Fresh green timepiece symbolizing growth and success — 
+        ideal for a vibrant personality</p>
+      <div class="price">$299</div>
+      <button onclick="addToCart('Verde Luxe', 299)">Add to Cart</button>
+    </div>
+    
+
+
+  </div>
+
+  <div class="cart-panel" id="cart-panel">
+    <button class="close-btn" onclick="toggleCart()">X</button>
+    <h3>Your Cart</h3>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="total">Total: <span id="total-price">0</span> MAD</div>
+    <button class="confirm-btn" onclick="scrollToForm()">Confirm Order</button>
+  </div>
+
+  
+
+   <!--men watches-->
+  <h3 class="roo">women's watches</h3>
+
+  <div class="products">
+
+
+   <div class="card">
+      <img src="go1.png" alt="Wallet">
+      <h2>Golden Mistt</h2>
+      <p>Subtle luxury in a soft gold finish. Ideal for a classy,
+         understated presence</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Golden Mist', 149)">Add to Cart</button>
+    </div>
+
+
+
+     <div class="card">
+      <img src="go2.png" alt="Wallet">
+      <h2>Pink Bloom</h2>
+      <p>A playful yet elegant timepiece — 
+        brings charm and color to every outfit.</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Pink Bloom', 149)">Add to Cart</button>
+    </div>
+
+
+
+     <div class="card">
+      <img src="go3.png" alt="Wallet">
+      <h2> Copper Luxe</h2>
+      <p>Distinctive copper tones with a vintage gold touch 
+        — bold and refined</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart(' Copper Luxe', 149)">Add to Cart</button>
+    </div>
+
+
+
+     <div class="card">
+      <img src="go4.png" alt="Wallet">
+      <h2>Scarlet Snow</h2>
+      <p>Elegant wallet made of real leather.</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Scarlet Snow', 149)">Add to Cart </button>
+    </div>
+
+
+     <div class="card">
+      <img src="go5.png" alt="Wallet">
+      <h2>Rosé Allure</h2>
+      <p> Elegant blush-tone watch perfect for soft yet sophisticated style</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Rosé Allure', 149)">Add to Cart</button>
+    </div>
+
+
+     <div class="card">
+      <img src="l4.png" alt="Wallet">
+      <h2>Leather Wallet</h2>
+      <p>Elegant wallet made of real leather.</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Leather Wallet', 149)">Add to Cart</button>
+    </div>
+
+
+     <div class="card">
+      <img src="l5.png" alt="Wallet">
+      <h2>Leather Wallet</h2>
+      <p>Elegant wallet made of real leather.</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Leather Wallet', 149)">Add to Cart</button>
+    </div>
+
+
+     <div class="card">
+      <img src="l6.png" alt="Wallet">
+      <h2>Leather Wallet</h2>
+      <p>Elegant wallet made of real leather.</p>
+      <div class="price">$149</div>
+      <button onclick="addToCart('Leather Wallet', 149)">Add to Cart</button>
+    </div>
+
+
+    </div>
+
+  <!-- Order Form Section -->
+  <section id="order-form">
+    <h2>Confirm Your Order</h2>
+    <form onsubmit="return submitOrder(event)">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+
+      <button type="submit">Submit Order</button>
+    </form>
+  </section>
+
+  
+
+  <script>
+    const cartPanel = document.getElementById('cart-panel');
+    const cartItems = document.getElementById('cart-items');
+    const cartCount = document.getElementById('cart-count');
+    const totalPriceDisplay = document.getElementById('total-price');
+
+    let cart = [];
+    let totalPrice = 0;
+
+    function toggleCart() {
+      cartPanel.classList.toggle('active');
+    }
+
+    function addToCart(name, price) {
+      const item = { name, price };
+      cart.push(item);
+      updateCartDisplay();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      cartItems.innerHTML = "";
+      totalPrice = 0;
+
+      cart.forEach((item, index) => {
+        totalPrice += item.price;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          ${item.name} - ${item.price} $
+          <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+        `;
+        cartItems.appendChild(li);
+      });
+
+      cartCount.textContent = cart.length;
+      totalPriceDisplay.textContent = totalPrice;
+    }
+
+    function scrollToForm() {
+      toggleCart(); // Close the cart
+      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !address || !phone) {
+        alert("Please fill in all fields.");
+        return false;
+      }
+
+      alert(`Thank you ${name}! Your order has been submitted.`);
+      event.target.reset();
+      cart = [];
+      updateCartDisplay();
+      return false;
+    }
+  </script>
+
+
+
+
+
+<!-- Contact / Footer -->
+
+<section  class="contact" id="con1">\
+    <div class="contact-info">
+      <div class="first-info">
+        <img src="" alt="">
+        <p> Agadir <br> </p>
+        <p> 0565685420</p>
+        <p> lasblack656300@gmail.com</p>
+
+        <div class="social-icon">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+
+        </div>
+      </div>
+
+      <div class="second-info">
+        <h4>Support</h4>
+        <p>Contact</p>
+        <p> About page</p>
+        <p> watches</p>
+        
+      </div>
+
+      <div class="third-info">
+        <h4> Shop</h4>
+        <p> Men's watches </p>
+        <p> Women's watches </p> 
+      </div>
+
+      <div class="fourth-info">
+        <h4> Company</h4>
+        <p> About</p>
+        <p> Blog </p>
+        <p> Affiliate</p>
+        <p> Login</p>
+      </div>
+
+      <div class="five">
+        <h4> Subscribe</h4>
+        <p> Receive exclusive offers and discounts
+        </p>
+        <p> Register your email to receive updates,
+           hot offers, and discounts directly in your inbox.</p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+ 
+   
+</body>
+
+</html>

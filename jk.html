@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olexar - Watch Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  /* Reset */
+  <style>
+* { 
+   
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  list-style: none;
+  
+}
+
+body {
+  background-color: #b5e7bc;
+  color: #111;
+}
+
+/* Header */
+
+header {
+  position: fixed;
+  width: 100%;
+  height: 60px;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10%;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 -1px 0 rgba(0,0,0,0.05);
+  animation: slideDown 0.6s ease-in-out;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background-color 0.3s ease;
+}
+
+
+
+.logo img {
+  width: 90px;
+  transition: transform 0.3s ease;
+}
+.logo img:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: #135712;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: #135712;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.navicons a {
+  color: #111;
+  margin-left: 20px;
+  font-size: 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+.navicons a:hover {
+  color: #135712;
+  transform: scale(1.2) rotate(5deg);
+}
+
+
+/* Hero */
+
+
+.hero {
+  position: relative;
+  height: 120vh;
+  width: 100%;
+  background-color: #e8e8e8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+}
+.hero-text {
+  position: absolute;
+  top: 40%;
+  left: 10%;
+  color: #ffffff;
+  max-width: 500px;
+}
+.hero-text h2 {
+  font-size: 48px;
+  font-weight: 700;
+}
+.hero-text p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+.shop-btn {
+  display: inline-block;
+  border: 2px solid #185b14;
+  padding: 10px 20px;
+  color: #000;
+  transition: 0.3s;
+}
+.shop-btn:hover {
+  background-color:  #0b330b;
+  color: #fff;
+}
+
+/* Down arrow */
+.down-arrow {
+  position: absolute;
+  bottom: 30px;
+  right: 50px;
+}
+.down i {
+  font-size: 24px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  padding: 10px;
+  color: #000;
+  transition: 0.3s;
+}
+.down i:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+/*about us*/
+
+.row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 40px;
+  margin-left: 130px;
+}
+
+.row .col50 {
+  position: relative;
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row .col50 h2 {
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+  color: #0b330b;
+  font-weight: 700;
+}
+
+.titre-texte {
+  color: #000;
+  font-size: 1.8rem;
+  font-weight: 400;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+
+.titre-texte span {
+  color: #135712;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+p {
+  font-weight: 300;
+  color: #333;
+  line-height: 1.6;
+}
+
+.row .col50 img {
+  height: 300px;
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+  transition: 0.3s ease;
+  box-shadow: 10px 10px 10px rgba(12, 63, 5, 0.525);
+}
+
+.row .col50 img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.apropos {
+  margin-top: 60px;
+  padding: 0 40px;
+}
+
+.btnab {
+  display: inline-block;
+  border: 2px solid #185b14;
+  padding: 10px 25px;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 30px;
+  background: transparent;
+  transition: 0.3s ease;
+  margin-top: 25px;
+  cursor: pointer;
+  background-color: #0b330b;
+}
+
+.btnab:hover {
+  background-color: #051e05;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(11, 51, 11, 0.4);
+}
+
+
+/* why our site web*/
+.features-section {
+  width: 100%;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #0b330b, #135712);
+  color: white;
+  text-align: center;
+  margin: 60px 0;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.05), 0 12px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.features-section::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 70%);
+  animation: moveGlow 10s linear infinite;
+}
+
+.features-section h2 {
+  font-size: 32px;
+  margin-bottom: 35px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+  animation: slideDown 1s ease-in-out;
+}
+
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 25px 20px;
+  border-radius: 15px;
+  transition: transform 0.4s ease, background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  animation: fadeInUp 1s ease-in-out forwards;
+  opacity: 0;
+}
+
+.feature-item:hover {
+  transform: translateY(-10px) scale(1.03);
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+}
+
+.feature-item i {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #fff176;
+  text-shadow: 0 0 5px rgba(255, 241, 118, 0.6);
+}
+
+.feature-item p {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideDown {
+  from {transform: translateY(-20px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes moveGlow {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+
+
+
+
+/* Trending */
+
+
+
+.products {
+  margin: 100px 40px 40px;
+}
+
+.products .heading {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #0b330b;
+  font-weight: bold;
+  text-transform: uppercase;
+  position: relative;
+  letter-spacing: 2px;
+}
+
+.products .heading::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #0b330b, #4caf50);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.products .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.products .box-container .box {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: 20px;
+  padding: 20px;
+  border: 2px solid #0b3e2e;
+  box-shadow: 8px 8px 20px rgba(25, 123, 12, 0.2),
+              -5px -5px 15px rgba(255, 255, 255, 0.6);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.products .box-container .box:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 30px rgba(11, 62, 46, 0.3);
+}
+
+.products .box-container .box .image {
+  padding: 20px 0;
+}
+
+.products .box-container .box .image img {
+  height: 220px;
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s ease, filter 0.3s;
+}
+
+.products .box-container .box .image img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  filter: brightness(1.05);
+}
+
+.products .box-container .box .icons a {
+  font-size: 18px;
+  color: #0b330b;
+  margin: 0 8px;
+  transition: 0.3s;
+  border: 2px solid #0b330b;
+  padding: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products .box-container .box .icons a:hover {
+  color: #fff;
+  background: #0b330b;
+  transform: scale(1.2);
+}
+
+.btn2 {
+  display: inline-block;
+  border: 2px solid #185b14;
+  padding: 12px 28px;
+  color: #96b596;
+  font-weight: bold;
+  border-radius: 30px;
+  background: linear-gradient(to right, #18581d, #0a330a);
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.btn2:hover {
+  background-color: #0b330b;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(11, 62, 46, 0.3);
+}
+
+
+
+
+/*.products {
+ 
+
+
+
+
+
+
+
+/*reviewres*/
+
+
+.section__container {
+  margin: 50px auto 0;
+  max-width: 1200px;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.section__container h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #135712;
+}
+
+.section__container h1 {
+  position: relative;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.section__container h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background-color: #135712;
+  border-radius: 2px;
+}
+
+.section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.section__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5rem 2rem 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 10px 10px 10px rgba(25, 123, 12, 0.525);
+}
+
+.section__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(11, 51, 11, 0.2);
+}
+
+.section__card::before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #0b330b;
+  z-index: -1;
+  transition: 0.5s;
+}
+
+.section__card span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+  font-size: 3rem;
+  color: white;
+}
+
+.section__card h4 {
+  margin-top: 4rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0b330b;
+}
+
+.section__card p {
+  margin-bottom: 2rem;
+  color: #000000;
+  line-height: 1.6;
+}
+
+.section__card img {
+  margin-bottom: 1rem;
+  max-width: 100px;
+  border-radius: 50%;
+  border: 2px solid #0b330b;
+  transition: 0.3s ease;
+}
+
+.section__card img:hover {
+  transform: scale(1.05);
+}
+
+.section__card h5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0b330b;
+}
+
+.section__card h6 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #000;
+}
+
+
+
+
+
+/*contact-email*/
+
+
+ 
+
+
+.contact-co {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 40px 20px;
+  background-color: #b5e7bc;
+  flex-wrap: wrap;
+  gap: 40px;
+  border-radius: 12px;
+}
+
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.contact-left-title h2 {
+  font-weight: 700;
+  color: #0b330b;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+
+.contact-left-title hr {
+  border: none;
+  width: 120px;
+  height: 5px;
+  background-color: #0b330b;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.contact-inputs {
+  width: 100%;
+  height: 50px;
+  border: none;
+  outline: none;
+  padding: 0 20px;
+  font-weight: 500;
+  color: #007e5f;
+  border-radius: 50px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.contact-left textarea {
+  width: 100%;
+  height: 140px;
+  padding: 15px 20px;
+  font-weight: 500;
+  color: #007e5f;
+  border-radius: 20px;
+  border: none;
+  resize: none;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-inputs:focus,
+.contact-left textarea:focus {
+  border: 2px solid #0b3e2e;
+  background-color: #9dbdad; 
+}
+
+.contact-inputs::placeholder,
+.contact-left textarea::placeholder {
+  color: #a9a9a9;
+}
+
+.contact-left button {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 30px;
+  font-size: 16px;
+  color: #fff;
+  gap: 10px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(270deg, #114311, #0b330b);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-left button:hover {
+  box-shadow: 0 8px 20px rgba(11, 51, 11, 0.4);
+  transform: scale(1.03);
+}
+
+.contact-right img {
+  width: 500px;
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: 10px 10px 10px rgba(19, 63, 5, 0.525);
+  border: 1px solid #0a330a;
+}
+
+@media (max-width: 800px) {
+  .contact-co {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-inputs,
+  .contact-left textarea {
+    width: 90vw;
+  }
+
+  .contact-left {
+    align-items: center;
+  }
+
+  .contact-right {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Contact */
+.contact {
+  background-color: #f9f9f9;
+  padding: 60px 10%;
+  margin-top: 20px;
+}
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+.contact-info h4 {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #111;
+  font-size: 14px;
+}
+.contact-info p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.social-icon a {
+  margin-right: 10px;
+  font-size: 18px;
+  color: #333;
+  transition: 0.3s;
+}
+.social-icon a:hover {
+  color: #007e5f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-text h2 {
+    font-size: 32px;
+  }
+  .hero-text p {
+    font-size: 16px;
+  }
+  .shop-btn {
+    padding: 8px 16px;
+  }
+  .nav {
+    display: none;
+  }
+  #menu-icon {
+    display: block;
+  }
+}
+
+
+/*contact*/
+
+.contact{
+    background-color: #f3f4f6;
+  }
+  .contact-info{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px,auto));
+    gap: 3rem;
+  }
+  .first-info img{
+    width: 140px;
+    height: auto;
+  }
+  .contact-info h4{
+    color: #333;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .contact-info p{
+    color: #605c5c;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: capitalize;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all .42s;
+
+  }
+  .contact-info p:hover{
+    color: #1a620a;
+  }
+  .social-icon i{
+    color: #333;
+    margin-right: 10px;
+    font-size: 20px;
+    transition: all .42s;
+  }
+  .social-icon i:hover{
+    transform: scale(1.3);
+  }
+
+
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo"><img src="logo.png" alt="Olexar Logo"></a>
+    <ul class="nav">
+      <li><a href="#">Home</a></li>
+      <li><a href="products.html">shop</a></li>
+      <li><a href="#rev"> reviewres</a></li>
+      <li><a href="#apr">about</a></li>
+      <li><a href="#con">Contact</a></li>
+    </ul>
+    <div class="navicons">
+      
+      <a href="login.html"><i class="fa-solid fa-user"></i></a>
+      
+    </div>
+    <div class="bx bx-menu" id="mainu-icon" ></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="banner2.jpg" alt="Olexar Watch" class="hero-img">
+    <div class="hero-text">
+      <h2> New watches available </h2>
+      <p> Great discount offers now </p>
+      <a href="products.html" class="shop-btn">Buy Now</a>
+    </div>
+    <div class="down-arrow">
+      <a href="#" class="down"><i class="fa-solid fa-down-long"></i></a>
+    </div>
+  </section>
+    
+  <!--ABOUT -->
+  <section class="apropos" id="apr">
+    <div class="row">
+      <div class="col50">
+        <h2 class="titre-texte"> <span>A  Propos</span> De Nous</h2>
+        <p > <b>At Olexar, we believe a watch is more than just a tool to tell time — it's a symbol of elegance, precision, and individuality.
+        We specialize in offering luxury timepieces that combine modern design with exceptional craftsmanship, tailored for those who appreciate timeless style.
+
+        Our journey began with a passion for detail and a commitment to quality, creating watches inspired by European sophistication and contemporary innovation.
+        Each Olexar watch is crafted with care, using premium materials to ensure durability and a lasting impression.
+
+        Step into the world of Olexar — where every second speaks style</b>.</p>
+
+        <a href="#cc"><button class="btnab" > MORE</button></a>
+      </div>
+
+      <div class="col50">
+        <div class="img">
+          <img src="trend3.jpg" alt="">
+        </div>
+      
+      
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!--why our site web-->
+
+  <section class="features-section">
+  <h2>Why Choose Our Watch Store?</h2>
+  <div class="features-list">
+    <div class="feature-item">
+      <i class="fas fa-star"></i>
+      <p>High-Quality Watches</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-shipping-fast"></i>
+      <p>Fast Delivery</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-lock"></i>
+      <p>Secure Payment</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-gem"></i>
+      <p>Elegant Designs</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!--Trending Products-->
+
+
+  <section class="products" id="products">
+
+    <h1 class="heading"> Best <span>olexar</span> watches</h1>
+    <div class="box-container">
+      <div class="box">
+        <!--<div class="icons">
+          <a href="#" class="fas fa-shopping-cart"></a>
+          <a href="#" class="fas fa-heart"></a>
+          <a href="#" class="fas fa-eye"></a>
+        </div>-->
+        <div class="image">
+          <img src="l1.png" alt="">
+        </div>
+        <div class="content">
+          
+        <a href="products.html"><button class="btn2"> Discover more </button> </a>
+
+        </div>
+      </div>
+
+
+        <div class="box">
+        <!--<div class="icons">
+          <a href="#" class="fas fa-shopping-cart"></a>
+          <a href="#" class="fas fa-heart"></a>
+          <a href="#" class="fas fa-eye"></a>
+        </div>-->
+        <div class="image">
+          <img src="l2.png" alt="">
+        </div>
+        <div class="content">
+          <a href="products.html"><button class="btn2"> Discover more </button></a>
+
+        </div>
+        </div>
+
+
+        <div class="box">
+        <!--<div class="icons">
+          <a href="#" class="fas fa-shopping-cart"></a>
+          <a href="#" class="fas fa-heart"></a>
+          <a href="#" class="fas fa-eye"></a>
+        </div>-->
+        <div class="image">
+          <img src="go3.png" alt="">
+        </div>
+        <div class="content">
+          
+          <a href="products.html"><button class="btn2"> Discover more </button></a>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!--Review-->
+
+  <section class="section__container" id="rev">
+    <h2> Testimonials</h2>
+    <h1> What our customers say</h1>
+    <div class="section__grid">
+      <div class="section__card">
+        <span><i class="fa-solid fa-quote-left"></i></span>
+        <h4>  love the price and the deal</h4>
+        <p>Honestly, the shopping experience from this site was great! The prices were very reasonable for the quality,
+         and I felt they really care about the customer. Customer service was respectful and quick to respond,
+           and the watch arrived on time and in a neat package. I will definitely shop from you again!
+        </p>
+        <img src="rev2.jpg" alt="">
+        <h5> ALLIAN PEDRO</h5>
+        <h6> contractor </h6>
+        
+      </div>
+
+
+      <div class="section__card">
+        <span><i class="fa-solid fa-quote-left"></i></span>
+        <h4> love the simple colors.</h4>
+        <p> "What caught my eye most about this site was the variety of watch colors. Each one is prettier than the last,
+           especially the gold and black ones. I found them extremely elegant! The design is luxurious, and the colors coordinate well, 
+          adding an elegant touch to any look. A great choice for anyone who loves a distinctive style."
+        </p>
+        <img src="rev1.jpg" alt="">
+        <h5>  ALEXANDRA PERMINA</h5>
+        <h6> private doctor </h6>
+      </div>
+
+
+      <div class="section__card">
+        <span><i class="fa-solid fa-quote-left"></i></span>
+        <h4> Love the simplicity</h4>
+        <p> The thing I like most about watches is their simple design. They look elegant and tidy without any complexity.
+           They give a sense of luxury and tranquility at the same time. I love this type of watch because it reflects a clear
+            and refined taste.
+        </p>
+        <img src="rev3.jpg" alt="">
+        <h5> MOHAMED ABDIL</h5>
+        <h6> Managing Director</h6>
+      </div>
+
+
+    </div>
+   </section>
+
+   <!-- Contact-email-->
+    <section class="contactwhitemail" id="con">
+      <div class="contact-co">
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+          <div class="contact-left-title">
+            <h2> Get in touch</h2>
+            <hr>
+          </div>
+          <input type="hidden" name="access_key" value="95942a06-aa0d-48c7-9987-a1fda56b2f06">
+
+          <input type="text" name="name" placeholder="Your Name" class="contact-inputs" required>
+          <input type="email" name="email" placeholder="Your email" class="contact-inputs" required>
+          <textarea name="message" placeholder="Your message" class="contact-inputs" required> 
+          </textarea>
+          <button type="submit"> submit <img src="" alt=""></button>
+        </form>
+        <div class="contact-right">
+          <img src="green_ui (1).png" alt="">
+        </div>
+      </div>
+    </section>
+
+  
+   
+
+
+
+
+  <!-- Contact / Footer -->
+  
+  <section  class="contact" id="cc">
+    <div class="contact-info">
+      <div class="first-info">
+        <img src="" alt="">
+        <p> Agadir <br> </p>
+        <p> 0565685420</p>
+        <p> lasblack656300@gmail.com</p>
+
+        <div class="social-icon">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+
+        </div>
+      </div>
+
+      <div class="second-info">
+        <h4>Support</h4>
+        <p>Contact</p>
+        <p> About page</p>
+        <p> watches</p>
+        
+      </div>
+
+      <div class="third-info">
+        <h4> Shop</h4>
+        <p> Men's watches </p>
+        <p> Women's watches </p> 
+      </div>
+
+      <div class="fourth-info">
+        <h4> Company</h4>
+        <p> About</p>
+        <p> Blog </p>
+        <p> Affiliate</p>
+        <p> Login</p>
+      </div>
+
+      <div class="five">
+        <h4> Subscribe</h4>
+        <p> Receive exclusive offers and discounts
+        </p>
+        <p> Register your email to receive updates,
+           hot offers, and discounts directly in your inbox.</p>
+
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
